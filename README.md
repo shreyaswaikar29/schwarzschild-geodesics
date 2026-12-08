@@ -287,3 +287,99 @@ This investigation establishes the baseline circular orbit against which the sub
 The numerically integrated trajectory of the massive particle in Schwarzschild spacetime is shown below.
 
 ![Circular Timelike Geodesic](figures/circular_orbit.png)
+
+
+## Experiment 2: Radial Perturbation of a Circular Timelike Orbit
+
+### Objective
+
+This investigation examines how a particle initially placed on a circular Schwarzschild orbit responds to a nonzero initial radial velocity.
+
+The objective is to produce a non-circular trajectory and observe the resulting radial excursion by numerically integrating the geodesic equations with a perturbed set of initial conditions.
+
+### Mathematical Formulation
+
+The same Schwarzschild geodesic equations and first-order numerical system developed in the theoretical framework are used.
+
+For the unperturbed circular orbit, the initial radial velocity is
+
+$$
+v_0=\frac{dr}{ds}=0
+$$
+
+In this experiment, a radial perturbation is introduced by assigning a nonzero initial radial velocity:
+
+$$
+v_0=0.1
+$$
+
+The remaining initial conditions are retained from the circular-orbit construction. This allows the resulting trajectory to be compared with the circular orbit investigated in Experiment 1.
+
+### Initial Conditions and Numerical Setup
+
+The simulation is performed using the dimensionless parameters
+
+$$
+R_s=1.0,\qquad c=1.0
+$$
+
+The initial conditions are specified as
+
+$$
+t_0=0.0
+$$
+
+$$
+r_0=10.0
+$$
+
+$$
+\phi_0=0.0
+$$
+
+$$
+u_0=\sqrt{\frac{1}{1-\frac{3R_s}{2r_0}}}
+$$
+
+$$
+v_0=0.1
+$$
+
+$$
+w_0=u_0\sqrt{\frac{R_s}{2r_0^3}}
+$$
+
+The initial state vector is therefore
+
+$$
+Y_0=[t_0,r_0,\phi_0,u_0,v_0,w_0]
+$$
+
+The geodesic equations are integrated using SciPy's `solve_ivp` numerical integration routine. The run completes successfully and saves 100 trajectory points.
+
+### Numerical Results
+
+The numerical integration produces the following results:
+
+| Quantity | Recorded Value |
+|---|---:|
+| Integration successful | True |
+| Number of saved points | 100 |
+| Final radial coordinate | 16.903090496296574 |
+| Final angular coordinate | 16.202767133033475 rad |
+| Minimum radius in sampled trajectory | 6.68319925970208 |
+| Maximum radius in sampled trajectory | 19.577489959133345 |
+
+### Interpretation
+
+The resulting trajectory exhibits substantial radial variation compared with the initial circular orbit at r = 10 Rs.
+
+The sampled radial coordinate ranges from approximately 6.683 Rs to 19.577 Rs, demonstrating a strong departure from circular motion.
+
+Over the displayed integration interval, the trajectory appears to undergo bound, oscillatory radial motion.
+
+### Orbital Trajectory
+
+The numerically integrated trajectory of the particle under an initial radial velocity perturbation is shown below.
+
+![Radially Perturbed Timelike Geodesic](figures/radial_perturbation.png)
