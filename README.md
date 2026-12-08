@@ -264,8 +264,26 @@ $$
 
 corresponding to approximately 3.86 orbital revolutions.
 
+The minimum and maximum radial coordinates recorded during the numerical integration are
+
+$$
+r_{\min}=9.99999999508919
+$$
+
+$$
+r_{\max}=10.000000002375026
+$$
+
+These values indicate that the radial coordinate remains extremely close to the prescribed circular orbital radius throughout the integration.
+
 ### Interpretation
 
 The numerical trajectory maintains an essentially constant radial coordinate throughout the integration interval. The extremely small radial deviation provides numerical verification of the constructed circular timelike geodesic under the chosen initial conditions.
 
 This investigation establishes the baseline circular orbit against which the subsequent radial perturbation and orbital stability experiments are examined.
+
+### Orbital Trajectory
+
+The numerically integrated trajectory of the massive particle in Schwarzschild spacetime is shown below.
+
+![Circular Timelike Geodesic](figures/circular_orbit.png)
