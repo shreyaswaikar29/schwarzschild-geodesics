@@ -625,27 +625,17 @@ The numerical trajectories for the three initial conditions are shown below.
 
 ![Photon Sphere Outward Perturbation](figures/photon_sphere_outward.png)
 
-**Reproducibility:** The photon sphere simulations can be reproduced using [schwarzschild_geodesics.py](schwarzschild_geodesics.py). Set the initial conditions as follows:
+**Reproducibility:** The photon sphere simulations can be reproduced using [schwarzschild_geodesics.py](schwarzschild_geodesics.py) with the following initial conditions:
 
 - Inward trajectory: `r0 = 1.49`
 - Circular photon orbit: `r0 = 1.50`
 - Outward trajectory: `r0 = 1.51`
 
-For all three cases, set `t0 = 0.0`, `phi0 = 0.0`, `u0 = 1.0`, and `v0 = 0.0`. The initial angular velocity `w0` must be recalculated for each radius using the null geodesic condition:
+For all three cases, set `t0 = 0.0`, `phi0 = 0.0`, `u0 = 1.0`, and `v0 = 0.0`. Set the initial angular velocity using:
 
-\[
--c^2\left(1-\frac{R_s}{r_0}\right)u_0^2+r_0^2w_0^2=0
-\]
+w₀ = u₀ * c * np.sqrt(1 - Rₛ/r₀) / r₀
 
-Thus,
-
-\[
-w_0=\frac{cu_0}{r_0}\sqrt{1-\frac{R_s}{r_0}}
-\]
-
-With `Rs = c = 1` and `u0 = 1`, substitute the corresponding `r0` to obtain `w0` for each trajectory.
-
-All other geodesic equations and numerical integration settings remain unchanged.
+All other settings remain unchanged.
 
 ## Experiment 4: Numerical Investigation of Mercury's Perihelion Precession
 
