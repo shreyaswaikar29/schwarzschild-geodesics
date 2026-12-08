@@ -120,37 +120,7 @@ ds^2 =
 r^2d\phi^2
 $$
 
-The general geodesic equation is then applied to this metric to obtain three coupled second-order differential equations governing the evolution of the coordinates $t$, $r$, and $\phi$.
-
-### 2. Schwarzschild Geometry
-
-The Schwarzschild metric describes the spacetime geometry outside a spherically symmetric, non-rotating mass. In Schwarzschild coordinates, the metric is
-
-$$
-ds^2 =
--c^2\left(1-\frac{R_s}{r}\right)dt^2
-+
-\frac{dr^2}{1-\frac{R_s}{r}}
-+
-r^2d\theta^2
-+
-r^2\sin^2\theta\,d\phi^2
-$$
-
-where $R_s=2GM/c^2$ is the Schwarzschild radius.
-
-Restricting the motion to the equatorial plane, $\theta=\pi/2$, with $d\theta=0$, the metric simplifies to
-
-$$
-ds^2 =
--c^2\left(1-\frac{R_s}{r}\right)dt^2
-+
-\frac{dr^2}{1-\frac{R_s}{r}}
-+
-r^2d\phi^2
-$$
-
-The general geodesic equation is then applied to this metric to obtain three coupled second-order differential equations governing the evolution of the coordinates $t$, $r$, and $\phi$.
+The general geodesic equation is then applied to this metric to obtain three coupled second-order differential equations governing the evolution of the coordinates $t$, $r$, and $phi$.
 
 ### Geodesic Equations
 
