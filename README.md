@@ -36,7 +36,7 @@ where $d\tau$ is the infinitesimal proper time measured along the particle's wor
 The proper time is related to the spacetime interval by
 
 $$
-ds^2=c^2d\tau^2
+ds^2=-c^2d\tau^2
 $$
 
 Using the metric tensor, the spacetime interval is expressed as
