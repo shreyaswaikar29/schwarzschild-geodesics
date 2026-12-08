@@ -383,6 +383,7 @@ The numerically integrated trajectory of the massive particle in Schwarzschild s
 
 ![Circular Timelike Geodesic](figures/circular_orbit.png)
 
+**Reproducibility:** The simulation can be reproduced by running the Python script provided in the repository: [schwarzschild_geodesics.py](schwarzschild_geodesics.py).
 
 ## Experiment 2: Radial Perturbation of a Circular Timelike Orbit
 
@@ -478,6 +479,8 @@ Over the displayed integration interval, the trajectory appears to undergo bound
 The numerically integrated trajectory of the particle under an initial radial velocity perturbation is shown below.
 
 ![Radially Perturbed Timelike Geodesic](figures/radial_perturbation.png)
+
+**Reproducibility:** To reproduce this simulation, run `schwarzschild_geodesics.py` after setting the initial radial velocity to `v0 = 0.1` to introduce a radial perturbation to the circular orbit.
 
 ## Experiment 3: Photon Sphere and Orbital Instability
 
@@ -621,6 +624,28 @@ The numerical trajectories for the three initial conditions are shown below.
 **Outward Perturbation:**
 
 ![Photon Sphere Outward Perturbation](figures/photon_sphere_outward.png)
+
+**Reproducibility:** The photon sphere simulations can be reproduced using `schwarzschild_geodesics.py`. Set the initial conditions as follows:
+
+- Inward trajectory: `r0 = 1.49`
+- Circular photon orbit: `r0 = 1.50`
+- Outward trajectory: `r0 = 1.51`
+
+For all three cases, set `t0 = 0.0`, `phi0 = 0.0`, `u0 = 1.0`, and `v0 = 0.0`. The initial angular velocity `w0` must be recalculated for each radius using the null geodesic condition:
+
+\[
+-c^2\left(1-\frac{R_s}{r_0}\right)u_0^2+r_0^2w_0^2=0
+\]
+
+Thus,
+
+\[
+w_0=\frac{cu_0}{r_0}\sqrt{1-\frac{R_s}{r_0}}
+\]
+
+With `Rs = c = 1` and `u0 = 1`, substitute the corresponding `r0` to obtain `w0` for each trajectory.
+
+All other geodesic equations and numerical integration settings remain unchanged.
 
 ## Experiment 4: Numerical Investigation of Mercury's Perihelion Precession
 
@@ -941,3 +966,5 @@ The numerically integrated trajectory of Mercury in Schwarzschild spacetime is s
 ![Mercury's Relativistic Perihelion Precession](figures/mercury_precession.png)
 
 **Visualization Note:** The relativistic perihelion shift is extremely small compared to the overall orbital scale and is therefore difficult to resolve clearly in the full trajectory plot.
+
+**Reproducibility:** The numerical simulation can be reproduced by running `mercury_precession.py`, which implements the Schwarzschild geodesic equations with Mercury's orbital initial conditions and numerically determines successive perihelion positions to evaluate the relativistic precession.
