@@ -480,7 +480,7 @@ The numerically integrated trajectory of the particle under an initial radial ve
 
 ![Radially Perturbed Timelike Geodesic](figures/radial_perturbation.png)
 
-**Reproducibility:** To reproduce this simulation, run `schwarzschild_geodesics.py` after setting the initial radial velocity to `v0 = 0.1` to introduce a radial perturbation to the circular orbit.
+**Reproducibility:** To reproduce this simulation, run [schwarzschild_geodesics.py](schwarzschild_geodesics.py) after setting the initial radial velocity to `v0 = 0.1` to introduce a radial perturbation to the circular orbit.
 
 ## Experiment 3: Photon Sphere and Orbital Instability
 
@@ -625,7 +625,7 @@ The numerical trajectories for the three initial conditions are shown below.
 
 ![Photon Sphere Outward Perturbation](figures/photon_sphere_outward.png)
 
-**Reproducibility:** The photon sphere simulations can be reproduced using `schwarzschild_geodesics.py`. Set the initial conditions as follows:
+**Reproducibility:** The photon sphere simulations can be reproduced using [schwarzschild_geodesics.py](schwarzschild_geodesics.py). Set the initial conditions as follows:
 
 - Inward trajectory: `r0 = 1.49`
 - Circular photon orbit: `r0 = 1.50`
@@ -967,4 +967,4 @@ The numerically integrated trajectory of Mercury in Schwarzschild spacetime is s
 
 **Visualization Note:** The relativistic perihelion shift is extremely small compared to the overall orbital scale and is therefore difficult to resolve clearly in the full trajectory plot.
 
-**Reproducibility:** The numerical simulation can be reproduced by running `mercury_precession.py`, which implements the Schwarzschild geodesic equations with Mercury's orbital initial conditions and numerically determines successive perihelion positions to evaluate the relativistic precession.
+**Reproducibility:** The simulation can be reproduced by running the provided [mercury_precession.py](mercury_precession.py) script, which implements the Schwarzschild geodesic equations with Mercury's orbital initial conditions and numerically determines successive perihelion positions to evaluate the relativistic precession.
