@@ -731,9 +731,7 @@ The angular coordinate at each identified perihelion is extracted from the numer
 The perihelion advance per orbit is calculated as
 
 $$
-\Delta\phi_n
-=
-\phi_{n+1}-\phi_n-360^\circ
+\Delta\phi_n = \phi_{n+1} - \phi_n - 360^\circ
 $$
 
 This allows the relativistic correction to be determined directly from the numerically integrated trajectory.
