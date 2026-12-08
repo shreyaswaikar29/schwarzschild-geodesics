@@ -435,7 +435,7 @@ $$
 Substituting this relation into the null condition gives
 
 $$
-\frac{c^2}{2}
+c^2
 \left(1-\frac{R_s}{r_0}\right)
 =\frac{R_sc^2}{2r_0}
 $$
