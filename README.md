@@ -844,3 +844,5 @@ This investigation provides a numerical reproduction of one of the classical obs
 The numerically integrated trajectory of Mercury in Schwarzschild spacetime is shown below.
 
 ![Mercury's Relativistic Perihelion Precession](figures/mercury_precession.png)
+
+**Visualization Note:** The relativistic perihelion shift is extremely small compared to the overall orbital scale and is therefore difficult to resolve clearly in the full trajectory plot.
