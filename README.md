@@ -383,3 +383,146 @@ Over the displayed integration interval, the trajectory appears to undergo bound
 The numerically integrated trajectory of the particle under an initial radial velocity perturbation is shown below.
 
 ![Radially Perturbed Timelike Geodesic](figures/radial_perturbation.png)
+
+## Experiment 3: Photon Sphere and Orbital Instability
+
+### Objective
+
+This investigation examines the circular null geodesic in Schwarzschild spacetime, corresponding to the photon sphere, and studies its instability under small radial perturbations. The analytical radius of the photon sphere is derived from the geodesic equations and subsequently investigated through numerical integration.
+
+### Analytical Determination of the Photon Sphere
+
+For a photon travelling along a null geodesic, the spacetime interval satisfies
+
+$$
+ds^2=0
+$$
+
+Restricting the Schwarzschild metric to the equatorial plane gives
+
+$$
+-c^2\left(1-\frac{R_s}{r}\right)
+\left(\frac{dt}{ds}\right)^2
++\frac{1}{1-\frac{R_s}{r}}
+\left(\frac{dr}{ds}\right)^2
++r^2\left(\frac{d\phi}{ds}\right)^2=0
+$$
+
+For a circular orbit of radius \(r_0\), the radial velocity and acceleration vanish:
+
+$$
+\frac{dr}{ds}=0,
+\qquad
+\frac{d^2r}{ds^2}=0
+$$
+
+The radial geodesic equation then reduces to
+
+$$
+\frac{R_sc^2(r_0-R_s)}{2r_0^3}
+\left(\frac{dt}{ds}\right)^2
++(R_s-r_0)\left(\frac{d\phi}{ds}\right)^2=0
+$$
+
+For \(r_0>R_s\), this yields
+
+$$
+\left(\frac{d\phi}{ds}\right)^2
+=\frac{R_sc^2}{2r_0^3}
+\left(\frac{dt}{ds}\right)^2
+$$
+
+Substituting this relation into the null condition gives
+
+$$
+\frac{c^2}{2}
+\left(1-\frac{R_s}{r_0}\right)
+=\frac{R_sc^2}{2r_0}
+$$
+
+Rearranging,
+
+$$
+r_0=\frac{3R_s}{2}
+$$
+
+Thus, the radius of the photon sphere is
+
+$$
+\boxed{r_{\mathrm{ph}}=\frac{3R_s}{2}
+=\frac{3GM}{c^2}}
+$$
+
+### Numerical Investigation
+
+The analytically determined photon sphere radius is investigated numerically by integrating the Schwarzschild geodesic equations for three initial radii: one slightly below the photon sphere, one exactly at the photon sphere, and one slightly above it.
+
+The numerical parameters are
+
+$$
+R_s=1,\qquad c=1
+$$
+
+The initial conditions are
+
+$$
+t_0=0,\qquad
+\phi_0=0,\qquad
+u_0=1,\qquad
+v_0=0
+$$
+
+The initial angular velocity is obtained from the null condition:
+
+$$
+w_0=\frac{u_0c}{r_0}
+\sqrt{1-\frac{R_s}{r_0}}
+$$
+
+The state vector is
+
+$$
+Y_0=[t_0,r_0,\phi_0,u_0,v_0,w_0]
+$$
+
+The system is numerically integrated over the affine parameter interval \(s\in[0,20]\), using the same geodesic equations and numerical integration framework as the preceding investigations.
+
+Three cases are considered:
+
+- **Inward perturbation:** \(r_0=1.49R_s\)
+- **Circular photon orbit:** \(r_0=1.50R_s\)
+- **Outward perturbation:** \(r_0=1.51R_s\)
+
+### Numerical Results
+
+| Initial Radius | Final Radius | Final Angular Coordinate | Behaviour |
+|---|---:|---:|---|
+| \(1.49R_s\) | 1.01671 | 4.80884 rad | Inward plunge |
+| \(1.50R_s\) | 1.50000 | 7.69800 rad | Circular orbit |
+| \(1.51R_s\) | 3.44213 | 5.36238 rad | Outward escape |
+
+### Interpretation
+
+The numerical results demonstrate the instability of the circular null geodesic at the photon sphere.
+
+At \(r_0=1.50R_s\), the photon remains on the circular orbit, in agreement with the analytically derived photon sphere radius.
+
+A small inward perturbation causes the photon to move towards the Schwarzschild radius, while a small outward perturbation causes it to move away from the photon sphere.
+
+This behaviour demonstrates that the circular photon orbit is an unstable equilibrium of null geodesic motion. Photons must follow precisely the circular trajectory to remain at the photon sphere, while arbitrarily small radial perturbations lead to substantially different trajectories.
+
+### Orbital Trajectories
+
+The numerical trajectories for the three initial conditions are shown below.
+
+**Inward Perturbation:**
+
+![Photon Sphere Inward Perturbation](figures/photon_sphere_inward.png)
+
+**Circular Photon Orbit:**
+
+![Circular Photon Sphere](figures/photon_sphere_circular.png)
+
+**Outward Perturbation:**
+
+![Photon Sphere Outward Perturbation](figures/photon_sphere_outward.png)
