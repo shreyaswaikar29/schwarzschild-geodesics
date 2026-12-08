@@ -631,9 +631,11 @@ The numerical trajectories for the three initial conditions are shown below.
 - Circular photon orbit: `r0 = 1.50`
 - Outward trajectory: `r0 = 1.51`
 
-For all three cases, set `t0 = 0.0`, `phi0 = 0.0`, `u0 = 1.0`, and `v0 = 0.0`. Set the initial angular velocity using:
+For all three cases, set `t0 = 0.0`, `phi0 = 0.0`, `u0 = 1.0`, and `v0 = 0.0`. 
+w0 = u0 * c * np.sqrt(1 - Rs/r0) / r0
+s_end = 20
 
-w₀ = u₀ * c * np.sqrt(1 - Rₛ/r₀) / r₀
+The photon sphere at r = 1.5 Rs represents an unstable equilibrium. Due to numerical errors accumulating during integration, even the initially circular photon trajectory may gradually deviate from the photon sphere over longer integration intervals. A shorter integration interval helps preserve the intended behaviour of the three trajectories for visualization.
 
 All other settings remain unchanged.
 
