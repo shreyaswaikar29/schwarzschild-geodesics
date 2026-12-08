@@ -23,9 +23,134 @@ The project is implemented in Python using numerical integration to evolve the g
 
 ## Theoretical and Computational Framework
 
-The project begins with the Principle of Stationary Action, from which the general geodesic equation is derived using the Euler–Lagrange equations. This equation describes the motion of freely falling particles and photons along geodesics in curved spacetime.
+### 1. Principle of Stationary Action and Geodesic Equation
 
-The Schwarzschild metric is then introduced to describe the spacetime geometry outside a spherically symmetric, non-rotating mass. Restricting the motion to the equatorial plane, the general geodesic equation is applied to the metric to obtain three coupled second-order differential equations governing the evolution of the coordinates \(t\), \(r\), and \(\phi\).
+The project begins with the Principle of Stationary Action, according to which the worldline of a freely falling massive particle extremizes the proper time along its trajectory. The action is expressed as
+
+$$
+S=-mc^2\int d\tau
+$$
+
+where $d\tau$ is the infinitesimal proper time measured along the particle's worldline and $m$ is its rest mass.
+
+The proper time is related to the spacetime interval by
+
+$$
+ds^2=c^2d\tau^2
+$$
+
+Using the metric tensor, the spacetime interval is expressed as
+
+$$
+ds^2=g_{\mu\nu}dx^\mu dx^\nu
+$$
+
+For a timelike worldline with metric signature $(-+++)$, this gives
+
+$$
+d\tau=\frac{1}{c}\sqrt{-g_{\mu\nu}dx^\mu dx^\nu}
+$$
+
+Introducing an affine parameter $\lambda$ along the worldline, the action can be written as
+
+$$
+S=-mc\int
+\sqrt{-g_{\mu\nu}\frac{dx^\mu}{d\lambda}\frac{dx^\nu}{d\lambda}}
+\,d\lambda
+$$
+
+For deriving the geodesic equations, an equivalent quadratic Lagrangian formulation can be used with an affine parameter:
+
+$$
+\mathcal{L}=\frac{1}{2}g_{\mu\nu}
+\frac{dx^\mu}{d\lambda}
+\frac{dx^\nu}{d\lambda}
+$$
+
+The equations of motion are obtained using the Euler–Lagrange equations
+
+$$
+\frac{d}{d\lambda}\left(\frac{\partial\mathcal{L}}{\partial\dot{x}^\mu}\right)-\frac{\partial\mathcal{L}}{\partial x^\mu}=0
+$$
+
+where $\dot{x}^\mu=dx^\mu/d\lambda$.
+
+Applying these equations to the quadratic Lagrangian yields the general geodesic equation
+
+$$
+\boxed{
+\frac{d^2x^\mu}{d\lambda^2}
++
+\Gamma^\mu_{\alpha\beta}
+\frac{dx^\alpha}{d\lambda}
+\frac{dx^\beta}{d\lambda}
+=0
+}
+$$
+
+where $\Gamma^\mu_{\alpha\beta}$ are the Christoffel symbols associated with the spacetime metric.
+
+This equation describes the motion of freely falling massive particles along timelike geodesics and photons along null geodesics.
+
+### 2. Schwarzschild Geometry
+
+The Schwarzschild metric describes the spacetime geometry outside a spherically symmetric, non-rotating mass. In Schwarzschild coordinates, the metric is
+
+$$
+ds^2 =
+-c^2\left(1-\frac{R_s}{r}\right)dt^2
++
+\frac{dr^2}{1-\frac{R_s}{r}}
++
+r^2d\theta^2
++
+r^2\sin^2\theta\,d\phi^2
+$$
+
+where $R_s=2GM/c^2$ is the Schwarzschild radius.
+
+Restricting the motion to the equatorial plane, $\theta=\pi/2$, with $d\theta=0$, the metric simplifies to
+
+$$
+ds^2 =
+-c^2\left(1-\frac{R_s}{r}\right)dt^2
++
+\frac{dr^2}{1-\frac{R_s}{r}}
++
+r^2d\phi^2
+$$
+
+The general geodesic equation is then applied to this metric to obtain three coupled second-order differential equations governing the evolution of the coordinates $t$, $r$, and $\phi$.
+
+### 2. Schwarzschild Geometry
+
+The Schwarzschild metric describes the spacetime geometry outside a spherically symmetric, non-rotating mass. In Schwarzschild coordinates, the metric is
+
+$$
+ds^2 =
+-c^2\left(1-\frac{R_s}{r}\right)dt^2
++
+\frac{dr^2}{1-\frac{R_s}{r}}
++
+r^2d\theta^2
++
+r^2\sin^2\theta\,d\phi^2
+$$
+
+where $R_s=2GM/c^2$ is the Schwarzschild radius.
+
+Restricting the motion to the equatorial plane, $\theta=\pi/2$, with $d\theta=0$, the metric simplifies to
+
+$$
+ds^2 =
+-c^2\left(1-\frac{R_s}{r}\right)dt^2
++
+\frac{dr^2}{1-\frac{R_s}{r}}
++
+r^2d\phi^2
+$$
+
+The general geodesic equation is then applied to this metric to obtain three coupled second-order differential equations governing the evolution of the coordinates $t$, $r$, and $\phi$.
 
 ### Geodesic Equations
 
