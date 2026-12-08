@@ -134,3 +134,138 @@ For a specified set of initial conditions, the numerical solver evolves the stat
 The same underlying geodesic system is used throughout the first three investigations, with different initial conditions corresponding to the physical scenarios being studied. The Mercury perihelion precession investigation employs a dedicated implementation incorporating its orbital parameters and relativistic initial conditions.
 
 The resulting numerical trajectories and calculated quantities are then examined in relation to the corresponding analytical predictions of General Relativity.
+
+
+## Experiment 1: Circular Timelike Geodesics
+
+### Objective
+
+The first investigation examines the existence and numerical stability of circular orbits of massive particles in Schwarzschild spacetime. The objective is to construct a circular timelike geodesic using the derived equations of motion and verify whether the numerical integration preserves the orbital radius over the course of the trajectory.
+
+### Mathematical Formulation
+
+For a circular orbit, the radial coordinate remains constant:
+
+$$
+r=r_0,\qquad \frac{dr}{ds}=0,\qquad \frac{d^2r}{ds^2}=0
+$$
+
+Substituting these conditions into the radial geodesic equation gives
+
+$$
+\frac{R_sc^2(r_0-R_s)}{2r_0^3}
+\left(\frac{dt}{ds}\right)^2
++(R_s-r_0)\left(\frac{d\phi}{ds}\right)^2=0
+$$
+
+which simplifies to
+
+$$
+\left(\frac{d\phi}{ds}\right)^2
+=\frac{R_sc^2}{2r_0^3}
+\left(\frac{dt}{ds}\right)^2
+$$
+
+The normalization condition for a massive particle is
+
+$$
+g_{\mu\nu}\frac{dx^\mu}{ds}\frac{dx^\nu}{ds}=-1
+$$
+
+For a circular orbit, this becomes
+
+$$
+-c^2\left(1-\frac{R_s}{r_0}\right)
+\left(\frac{dt}{ds}\right)^2
++r_0^2\left(\frac{d\phi}{ds}\right)^2=-1
+$$
+
+Combining the radial equation with the normalization condition gives the initial coordinate derivatives
+
+$$
+u_0=\sqrt{\frac{1}{1-\frac{3R_s}{2r_0}}}
+$$
+
+and
+
+$$
+w_0=u_0\sqrt{\frac{R_sc^2}{2r_0^3}}
+$$
+
+### Initial Conditions and Numerical Setup
+
+The numerical integration is performed using the dimensionless parameters
+
+$$
+R_s=1,\qquad c=1
+$$
+
+The initial conditions are specified as
+
+$$
+t_0=0.0
+$$
+
+$$
+r_0=10.0
+$$
+
+$$
+\phi_0=0.0
+$$
+
+$$
+u_0=\sqrt{\frac{1}{1-\frac{3R_s}{2r_0}}}
+$$
+
+$$
+v_0=0.0
+$$
+
+$$
+w_0=u_0\sqrt{\frac{R_s}{2r_0^3}}
+$$
+
+The initial state vector is therefore
+
+$$
+Y_0=[t_0,r_0,\phi_0,u_0,v_0,w_0]
+$$
+
+The system is numerically integrated over the affine parameter interval
+
+$$
+0\leq s\leq1000
+$$
+
+using SciPy's `solve_ivp` numerical integration routine.
+
+### Numerical Results
+
+The final radial coordinate obtained from the numerical integration is
+
+$$
+r_{\mathrm{final}}
+\approx9.9999999971
+$$
+
+The radial deviation from the initial orbital radius is approximately
+
+$$
+\left|r_{\mathrm{final}}-r_0\right|
+\approx2.9\times10^{-9}
+$$
+
+The final angular coordinate is
+
+$$
+\phi_{\mathrm{final}}\approx24.25356\ \text{rad}
+$$
+
+corresponding to approximately 3.86 orbital revolutions.
+
+### Interpretation
+
+The numerical trajectory maintains an essentially constant radial coordinate throughout the integration interval. The extremely small radial deviation provides numerical verification of the constructed circular timelike geodesic under the chosen initial conditions.
+
+This investigation establishes the baseline circular orbit against which the subsequent radial perturbation and orbital stability experiments are examined.
