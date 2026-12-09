@@ -682,7 +682,7 @@ where \(a\) is the semi-major axis, \(e\) is the eccentricity, and \(R_s\) is th
 The initial radial coordinate is chosen to correspond to Mercury's perihelion distance:
 
 $$
-r_0=a(1-e)
+r_0=\frac{a(1-e)}{R_s}
 $$
 
 In the numerical implementation, this is taken as
